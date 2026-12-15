@@ -1,0 +1,3 @@
+import(stats)
+export(fit_panel)
+export(placebo_rank)

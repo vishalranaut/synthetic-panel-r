@@ -1,0 +1,12 @@
+Package: syntheticpanel
+Type: Package
+Title: Counterfactual Panels with Rolling Validation
+Version: 0.1.0
+Authors@R: person("Vishal", "Ranaut", role = c("aut", "cre"),
+    email = "49563231+vishalranaut@users.noreply.github.com")
+Description: Estimate a treatment gap using a convex combination of unaffected donor time series.
+    Donor weights lie on the probability simplex. Each candidate penalty is evaluated on expanding one-step validation windows strictly before intervention.
+License: Apache License (== 2.0)
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports: stats
