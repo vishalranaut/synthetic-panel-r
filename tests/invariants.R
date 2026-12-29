@@ -11,3 +11,12 @@ stopifnot(identical(f$weights, other$weights), identical(f$validation, other$val
           fit_panel(p[, 1:2], 1, 20)$weights == 1,
           placebo_rank(matrix(0, 7, 3), 1, 5)$rank_fraction == 1,
           inherits(try(fit_panel(p, 1, 30), silent = TRUE), "try-error"))
+
+original <- cbind(sin(1:12), cos(1:12), 1:12)
+changed <- original
+changed[9:12, 1] <- changed[9:12, 1] + 25
+before <- fit_panel(original, 1, 8)
+after <- fit_panel(changed, 1, 8)
+stopifnot(identical(before$weights, after$weights),
+          identical(before$validation, after$validation),
+          max(abs(after$gap - before$gap - c(rep(0, 8), rep(25, 4)))) < 1e-9)
